@@ -5,6 +5,7 @@ use Backpack\CRUD\app\Library\CrudPanel\CrudPanel;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\View;
+use Uiarts\BackpackRepeatable\Models\FieldRenderModel;
 
 class FieldController extends Controller
 {
@@ -18,6 +19,9 @@ class FieldController extends Controller
         $field['label'] = $field['label'] ?? ucfirst($field['name']);
         $field['allows_null'] = filter_var($field['allows_null'] ?? false, FILTER_VALIDATE_BOOLEAN);
         $field['wrapper'] = is_array($field['wrapper'] ?? null) ? $field['wrapper'] : [];
-        return response()->json(['html' => view("crud::fields.{$type}", ['field' => $field, 'crud' => new CrudPanel()])->render()]);
+        $crud = new CrudPanel();
+        $crud->setModel(FieldRenderModel::class);
+
+        return response()->json(['html' => view("crud::fields.{$type}", ['field' => $field, 'crud' => $crud])->render()]);
     }
 }
