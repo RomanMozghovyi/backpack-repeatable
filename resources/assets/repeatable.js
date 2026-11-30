@@ -776,35 +776,33 @@
                 }
 
                 const afterScriptStart = debounce(function() {
-                    const fieldsByTypes = window.BackpackRepeatableConfig.fieldsByTypes || {};
-                    if (!Object.keys(fieldsByTypes).length) return;
-                    const selects = $('.container-repeatable-elements-root select').filter(function () { return /\[type\]$/.test(this.name) && !this.hasAttribute('data-type-handler'); });
+                    const selects = $('.container-repeatable-elements-root select').filter(function () {
+                        return (this.getAttribute('data-repeatable-input-name') === 'type' || /\[type\]$/.test(this.name))
+                            && !this.hasAttribute('data-type-handler');
+                    });
 
                     selects.each(function() {
-                        const sel = $(this);
-                        sel.attr('data-type-handler', 'true');
+                        const select = this;
+                        const row = select.closest('.repeatable-element-gpt');
+                        const root = select.closest('[data-fields-by-type]');
+                        const fieldsByTypes = root
+                            ? JSON.parse(root.getAttribute('data-fields-by-type'))
+                            : window.BackpackRepeatableConfig.fieldsByTypes || {};
+                        if (!row || !Object.keys(fieldsByTypes).length) return;
+                        select.setAttribute('data-type-handler', 'true');
 
-                        sel.on('change', function() {
-                            const parentEl = $(this).parent().closest('.repeatable-element-gpt');
-                            parentEl.find('.fields').hide();
-
-                            const selectedType = this.value;
-                            if (fieldsByTypes[selectedType]) {
-                                $.each(fieldsByTypes[selectedType], function(index, value) {
-                                    parentEl.find('.field-' + value).show();
-                                });
-                            }
-                        });
-
-                        const parentEl = sel.parent().closest('.repeatable-element-gpt');
-                        parentEl.find('.fields').hide();
-
-                        const selectedVal = sel.find(':selected').val();
-                        if (fieldsByTypes[selectedVal]) {
-                            $.each(fieldsByTypes[selectedVal], function(index, value) {
-                                parentEl.find('.field-' + value).show();
+                        const updateVisibility = function () {
+                            const visible = fieldsByTypes[select.value];
+                            const fields = $(row).find('.fields').filter(function () {
+                                return this.closest('.repeatable-element-gpt') === row;
                             });
-                        }
+                            fields.each(function () {
+                                const show = Array.isArray(visible) && visible.some(name => this.classList.contains('field-' + name));
+                                $(this).toggle(show);
+                            });
+                        };
+                        $(select).on('change', updateVisibility);
+                        updateVisibility();
                     });
                 }, 100);
 

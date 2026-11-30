@@ -50,6 +50,7 @@
 <label>{!! $field['label'] !!}</label>
 <div>
     <div class="{{ !empty($field['child']) ? 'container-repeatable-elements' : 'container-repeatable-elements-root' }}"
+         data-fields-by-type="{{ json_encode($field['fields_by_type'] ?? config('backpack-repeatable.fields_by_type', [])) }}"
          @if($useLazyLoad)
              data-lazy-load="true"
              data-field-name="{{ $field['name'] }}"
