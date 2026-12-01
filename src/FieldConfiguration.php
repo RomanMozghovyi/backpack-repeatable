@@ -9,6 +9,14 @@ class FieldConfiguration
         if (($field['type'] ?? null) === 'tinymce') {
             $field['options'] = array_replace(config('backpack-repeatable.tinymce_options', []), $field['options'] ?? []);
         }
+        if (($field['type'] ?? null) === 'repeatable_gpt' && !array_key_exists('fields_by_type', $field)) {
+            $mapping = config('backpack-repeatable.fields_by_type', []);
+            if (!$mapping) {
+                $defaults = require __DIR__.'/../config/backpack-repeatable.php';
+                $mapping = $defaults['fields_by_type'];
+            }
+            $field['fields_by_type'] = $mapping;
+        }
         if (($field['type'] ?? null) === 'repeatable_gpt' && !array_key_exists('fields', $field)) {
             $field['fields'] = config('backpack-repeatable.fields', []);
         }

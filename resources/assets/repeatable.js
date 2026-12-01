@@ -768,36 +768,29 @@
                     return container.querySelectorAll('.repeatable-element-gpt').length;
                 }
 
+                function updateTypeVisibility(select) {
+                    if (!select.matches('select') || !(select.getAttribute('data-repeatable-input-name') === 'type'
+                        || /\[type\]$/.test(select.name))) return;
+                    const row = select.closest('.repeatable-element-gpt');
+                    const root = select.closest('[data-fields-by-type]');
+                    if (!row || !root) return;
+                    const mapping = JSON.parse(root.getAttribute('data-fields-by-type') || '{}');
+                    const visible = mapping[select.value];
+                    row.querySelectorAll('[data-repeatable-field]').forEach(function (field) {
+                        if (field.closest('.repeatable-element-gpt') !== row) return;
+                        const show = field.contains(select) || !Array.isArray(visible)
+                            || visible.includes(field.getAttribute('data-repeatable-field'));
+                        field.style.setProperty('display', show ? 'contents' : 'none', 'important');
+                    });
+                }
+
+                // Delegation covers native selects, Select2 and dynamically added rows.
+                $(document).on('change', '.container-repeatable-elements-root select', function () {
+                    updateTypeVisibility(this);
+                });
                 const afterScriptStart = debounce(function() {
-                    const selects = $('.container-repeatable-elements-root select').filter(function () {
-                        return (this.getAttribute('data-repeatable-input-name') === 'type' || /\[type\]$/.test(this.name))
-                            && !this.hasAttribute('data-type-handler');
-                    });
-
-                    selects.each(function() {
-                        const select = this;
-                        const row = select.closest('.repeatable-element-gpt');
-                        const root = select.closest('[data-fields-by-type]');
-                        const fieldsByTypes = root
-                            ? JSON.parse(root.getAttribute('data-fields-by-type'))
-                            : window.BackpackRepeatableConfig.fieldsByTypes || {};
-                        if (!row || !Object.keys(fieldsByTypes).length) return;
-                        select.setAttribute('data-type-handler', 'true');
-
-                        const updateVisibility = function () {
-                            const visible = fieldsByTypes[select.value];
-                            const fields = $(row).find('[data-repeatable-field]').filter(function () {
-                                return this.closest('.repeatable-element-gpt') === row;
-                            });
-                            fields.each(function () {
-                                const show = this.contains(select) || !Array.isArray(visible)
-                                    || visible.includes(this.getAttribute('data-repeatable-field'));
-                                this.style.display = show ? 'contents' : 'none';
-                            });
-                        };
-                        $(select).on('change', updateVisibility);
-                        updateVisibility();
-                    });
+                    document.querySelectorAll('.container-repeatable-elements-root select')
+                        .forEach(updateTypeVisibility);
                 }, 100);
 
                 // Initialize on DOM ready
