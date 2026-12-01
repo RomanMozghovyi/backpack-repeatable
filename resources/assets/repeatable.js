@@ -505,6 +505,11 @@
                 }
 
                 async function createFieldHtmlAsync(field, baseName, container = false) {
+                    const html = await renderFieldHtmlAsync(field, baseName, container);
+                    return `<div class="repeatable-subfield" data-repeatable-field="${escapeHtml(field.name)}" style="display:contents">${html}</div>`;
+                }
+
+                async function renderFieldHtmlAsync(field, baseName, container = false) {
                     const fieldName = baseName + '[' + field.name + ']';
 
                     if (field.type === 'repeatable') {
@@ -678,7 +683,7 @@
                         const paths = typeof value === 'string' ? value : JSON.stringify(value ?? null);
 
                         if (paths) {
-                            result = result.replace(/(<input type="hidden" data-marker="multipleBrowseInput"[^>]*?\bvalue=")[^"]*(")/,
+                            result = result.replace(/(<input type="(?:hidden|text)" data-marker="multipleBrowseInput"[^>]*?\bvalue=")[^"]*(")/,
                                 (match, before, after) => before + escapeHtml(paths) + after);
                         }
 
@@ -781,13 +786,13 @@
 
                         const updateVisibility = function () {
                             const visible = fieldsByTypes[select.value];
-                            const fields = $(row).find('.fields').filter(function () {
+                            const fields = $(row).find('[data-repeatable-field]').filter(function () {
                                 return this.closest('.repeatable-element-gpt') === row;
                             });
                             fields.each(function () {
                                 const show = this.contains(select) || !Array.isArray(visible)
-                                    || visible.some(name => this.classList.contains('field-' + name));
-                                $(this).toggle(show);
+                                    || visible.includes(this.getAttribute('data-repeatable-field'));
+                                this.style.display = show ? 'contents' : 'none';
                             });
                         };
                         $(select).on('change', updateVisibility);

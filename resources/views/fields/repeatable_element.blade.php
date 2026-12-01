@@ -22,6 +22,7 @@
                 ? $field_value[$realname] : ($subfield['default'] ?? null);
         @endphp
 
+        <div class="repeatable-subfield" data-repeatable-field="{{ $realname }}" style="display:contents">
         @if ($subfield['type'] === 'repeatable')
             @php
                 $subfield['child'] = true;
@@ -38,6 +39,7 @@
                 'field_value' => $subfield['value']
             ])
         @endif
+        </div>
 
     @endforeach
 </div>

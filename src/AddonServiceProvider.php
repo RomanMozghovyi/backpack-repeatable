@@ -22,6 +22,7 @@ class AddonServiceProvider extends ServiceProvider
                 $view->prependNamespace('crud', __DIR__.'/../resources/views');
             }
         });
+        $this->app['view']->addNamespace('crud', __DIR__.'/../resources/views');
         $this->loadRoutesFrom(__DIR__.'/../routes/backpack-repeatable.php');
         if ($this->app->runningInConsole()) {
             $this->publishes([__DIR__.'/../config/backpack-repeatable.php' => config_path('backpack-repeatable.php'), __DIR__.'/../config/content-fields.php' => config_path('content-fields.php')], 'backpack-repeatable-config');
