@@ -597,7 +597,7 @@
                     const templateField = {
                         ...field,
                         name: '__FIELD_NAME__',
-                        label: '__FIELD_LABEL__',
+                        label: field.label ?? field.name.replace(/_/g, ' '),
                         value: '',
                         default: null,
                     };
@@ -651,9 +651,7 @@
 
                     // Replace all occurrences of placeholders (case-insensitive for label)
                     let result = template
-                        .replace(/__FIELD_NAME__/g, fieldName)
-                        .replace(/__FIELD_LABEL__/gi, field.label || '')
-                        .replace(/__field_label__/g, field.label || '');
+                        .replace(/__FIELD_NAME__/g, () => escapeHtml(fieldName));
 
                     const value = field.value ?? field.default ?? '';
 
