@@ -16,7 +16,7 @@ class FieldController extends Controller
         $validated = $request->validate(['field' => ['required', 'array'], 'field.name' => ['required', 'string', 'max:1000']]);
         $field = $validated['field'];
         $field['type'] = $type;
-        $field['label'] = $field['label'] ?? ucfirst($field['name']);
+        $field = \Uiarts\BackpackRepeatable\FieldConfiguration::normalize($field);
         $field['allows_null'] = filter_var($field['allows_null'] ?? false, FILTER_VALIDATE_BOOLEAN);
         $field['wrapper'] = is_array($field['wrapper'] ?? null) ? $field['wrapper'] : [];
         $crud = new CrudPanel();

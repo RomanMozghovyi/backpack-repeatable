@@ -49,6 +49,7 @@
             @foreach ($value as $subfield)
                 @php
                     $realname = $subfield['name'];
+                    $subfield['label'] = $subfield['label'] ?? ucfirst(str_replace('_', ' ', $realname));
                     $subfield['name'] = $field['name'] . '['. $key .'][' . $realname . ']';
                     $subfield['value'] = $subfield['default'] ?? null;
                 @endphp
@@ -57,7 +58,6 @@
                     @php
                         $subfield['child'] = true;
                     @endphp
-                @dd($subfield)
                     @include('uiarts.backpack-repeatable::fields.repeatable_child_element', [
                         'field' => $subfield,
                         'field_value' => $subfield['value'],

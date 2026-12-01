@@ -15,6 +15,7 @@
 {{--@dd($subfield)--}}
         @php
             $realname = $subfield['name'];
+                    $subfield['label'] = $subfield['label'] ?? ucfirst(str_replace('_', ' ', $realname));
             $subfield['name'] = $prefix . '[' . $subfield['name'] . ']';
 //            dd($prefix);
             $subfield['value'] = isset($field_value[$realname]) ? $field_value[$realname] : null;
@@ -28,7 +29,6 @@
             @include('uiarts.backpack-repeatable::fields.repeatable_child_element', [
                 'field' => $subfield,
                 'field_values' => $subfield['value'],
-                'index' => $k
             ])
 {{--            <button type="button" class="btn btn-sm btn-primary add-child-repeatable-element" data-repeatable-fields="{{ json_encode($subfield['fields']) }}" data-field-name="{{ $subfield['name'] }}">Add Item</button>--}}
         @else
