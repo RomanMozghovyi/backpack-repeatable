@@ -1,5 +1,5 @@
 <!-- repeatable_element.blade.php -->
-<div class="{{$field['wrapper']['class'] ?? 'form-group col-md-12 fields field-'.$field['name']}}">
+<div class="repeatable-child-group {{$field['wrapper']['class'] ?? 'form-group col-md-12 fields field-'.$field['name']}}">
     <label> {{ $field['label'] }}</label>
         @php
             $repeatable_index = 0;

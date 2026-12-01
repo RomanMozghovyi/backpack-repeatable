@@ -600,7 +600,7 @@
                         }
 
                         return `
-                            <div class="form-group col-sm-12 fields field-${field.name}">
+                            <div class="repeatable-child-group form-group col-sm-12 fields field-${field.name}">
                                 <label>${field.label}</label>
                                 <div class="container-repeatable-elements">
                                     ${nestedContent}

@@ -1,106 +1,123 @@
-
-        /* Block chrome. Previously supplied by crud::fields.repeatable, which
-           no longer renders now that everything uses this builder. */
-        .repeatable-element-gpt {
-            position: relative;
-            border: 1px solid rgba(0, 40, 100, .12);
-            border-radius: 5px;
-            background-color: #f0f3f94f;
-            margin-left: 0 !important;
-            margin-right: 0 !important;
-        }
-
-        /* Gutter for the controls comes from the container, so the block itself
-           stays full width and does not overflow to the right */
-        .container-repeatable-elements,
-        .container-repeatable-elements-root {
-            padding-left: 24px;
-        }
-
-        .container-repeatable-elements .form-group,
-        .container-repeatable-elements-root .form-group {
-            margin-bottom: 1em;
-        }
-
-        /* Delete / move controls, stacked in the block's left gutter */
-        .repeatable-element-gpt > .controls {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            position: absolute;
-            top: 6px;
-            left: -16px;
-            z-index: 2;
-        }
-
-        .repeatable-element-gpt > .controls button {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            float: none;
-            height: 30px;
-            width: 30px;
-            padding: 0;
-            margin-bottom: 2px;
-            border: 0;
-            border-radius: 50%;
-            overflow: hidden;
-            background-color: #e8ebf0;
-            color: #161c2d;
-            font-size: 1.5rem;
-            font-weight: 700;
-            line-height: 1;
-            opacity: .5;
-            text-shadow: 0 1px 0 #fff;
-            -webkit-appearance: none;
-            -moz-appearance: none;
-            appearance: none;
-        }
-
-        .repeatable-element-gpt > .controls button:hover {
-            opacity: 1;
-        }
-
-        .repeatable-element-gpt > .controls button.move-element-up,
-        .repeatable-element-gpt > .controls button.move-element-down {
-            height: 24px;
-            width: 24px;
-            margin: 2px auto;
-        }
-
-        /* The move icons ship without intrinsic dimensions */
-        .repeatable-element-gpt > .controls button svg {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
-            pointer-events: none;
-        }
-
-        /* JS disables these on the first and last block */
-        .repeatable-element-gpt > .controls button:disabled {
-            display: none;
-        }
-
-        .repeatable-element-gpt.is-loading {
-            opacity: 0.6;
-            pointer-events: none;
-        }
-
-        .repeatable-element-gpt .field-loading {
-            min-height: 60px;
-            background: #f5f5f5;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 4px;
-            margin-bottom: 1em;
-        }
-
-        .repeatable-element-gpt {
-            opacity: 0;
-            animation: fadeInElement 0.2s ease forwards;
-        }
-
-        @keyframes fadeInElement {
-            to { opacity: 1; }
-        }
+/* Shared block layout, including recursively nested rows. */
+.container-repeatable-elements-root,
+.container-repeatable-elements {
+    min-width: 0;
+    width: 100%;
+}
+.repeatable-element-gpt {
+    position: relative;
+    min-width: 0;
+    width: 100%;
+    margin: 0 0 18px !important;
+    padding: 54px 16px 8px !important;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #6478b8;
+    border-radius: 10px;
+    background: #f8fafc;
+    box-shadow: 0 2px 6px rgb(15 23 42 / 5%);
+}
+.repeatable-element-gpt:focus-within {
+    border-color: #7c90c7;
+}
+.repeatable-element-gpt > .controls {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #dbe2ec;
+    border-radius: 6px 6px 0 0;
+    background: #edf1f7;
+}
+.repeatable-element-gpt > .controls button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    float: none;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+    color: #475569;
+    opacity: 1;
+    font-size: 22px;
+    line-height: 1;
+    text-shadow: none;
+    cursor: pointer;
+}
+.repeatable-element-gpt > .controls button:hover {
+    background: #e2e8f0;
+}
+.repeatable-element-gpt > .controls .delete-element-gpt:hover {
+    border-color: #fca5a5;
+    color: #b91c1c;
+    background: #fef2f2;
+}
+.repeatable-element-gpt > .controls button:focus-visible {
+    outline: 2px solid #536cba;
+    outline-offset: 2px;
+}
+.repeatable-element-gpt > .controls button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+.repeatable-element-gpt > .controls svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    pointer-events: none;
+}
+.repeatable-element-gpt .form-group {
+    min-width: 0;
+    margin-bottom: 16px;
+}
+.repeatable-child-group {
+    padding: 14px !important;
+    border: 1px dashed #b6c8c7;
+    border-radius: 8px;
+    background: #f0f7f6;
+}
+.repeatable-child-group > label {
+    display: block;
+    margin-bottom: 12px;
+    color: #315b58;
+    font-weight: 600;
+}
+.repeatable-element-gpt .repeatable-element-gpt {
+    border-left-color: #59928b;
+    background: #fff;
+    box-shadow: none;
+}
+.repeatable-element-gpt .repeatable-element-gpt > .controls {
+    border-bottom-color: #d6e5e2;
+    background: #eaf3f1;
+}
+.add-repeatable-element,
+.add-child-repeatable-element {
+    margin: 4px 0 16px;
+}
+.repeatable-element-gpt.is-loading {
+    opacity: .6;
+    pointer-events: none;
+}
+.repeatable-element-gpt .field-loading {
+    min-height: 60px;
+    padding: 12px;
+    border-radius: 6px;
+    background: #edf1f7;
+}
+@media (max-width: 575px) {
+    .repeatable-element-gpt {
+        padding: 52px 8px 4px !important;
+    }
+    .repeatable-child-group {
+        padding: 8px !important;
+    }
+}

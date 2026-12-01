@@ -55,12 +55,6 @@
              data-field-values="{{ json_encode(array_values($field['value'] ?? old($field['name']) ?? [])) }}"
          @endif
     >
-        <div class="controls">
-            <button type="button" class="close delete-element-gpt">
-                <span aria-hidden="true">&times;</span>
-            </button>
-        </div>
-
         @if($useLazyLoad)
             {{-- Lazy load placeholder --}}
             <div class="lazy-load-placeholder" style="padding: 20px; text-align: center; background: #f8f9fa; border-radius: 4px; margin: 10px 0;">
@@ -139,56 +133,13 @@
     @endforeach
 </div>
 
-@push('crud_fields_styles')
-    <style>
-        .container-repeatable-elements .form-group,
-        .container-repeatable-elements-root .form-group {
-            margin-bottom: 1em;
-        }
-        .close {
-            color: #161c2d;
-            float: right;
-            font-size: 1.5rem;
-            font-weight: 700;
-            line-height: 1;
-            opacity: .5;
-            text-shadow: 0 1px 0 #fff;
-        }
-        button.close {
-            -webkit-appearance: none;
-            -moz-appearance: none;
-            appearance: none;
-            background-color: transparent;
-            border: 0;
-            padding: 0;
-        }
-        .repeatable-element-gpt.is-loading {
-            opacity: 0.6;
-            pointer-events: none;
-        }
-        .repeatable-element-gpt .field-loading {
-            min-height: 60px;
-            background: #f5f5f5;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 4px;
-            margin-bottom: 1em;
-        }
-        .repeatable-element-gpt {
-            opacity: 0;
-            animation: fadeInElement 0.2s ease forwards;
-        }
-        @keyframes fadeInElement {
-            to { opacity: 1; }
-        }
-    </style>
-@endpush
-
 @if ($crud->fieldTypeNotLoaded($field))
     @php
         $crud->markFieldTypeAsLoaded($field);
     @endphp
+    @push('crud_fields_styles')
+        <link rel="stylesheet" href="{{ asset('vendor/uiarts/backpack-repeatable/repeatable.css') }}">
+    @endpush
     @push('crud_fields_scripts')
 
         <script>
