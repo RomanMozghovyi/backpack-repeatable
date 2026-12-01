@@ -99,6 +99,13 @@
         @endif
     </div>
     <button type="button" class="btn btn-sm btn-primary add-repeatable-element" data-repeatable-fields="{{ json_encode($field['fields']) }}" data-field-name="{{ $field['name'] }}">Додати елемент</button>
+    <template data-repeatable-new-row>
+        @include('uiarts.backpack-repeatable::fields.repeatable_element', [
+            'repeatable_fields' => $field['fields'],
+            'prefix' => $field['name'] . '[__REPEATABLE_NEW_INDEX__]',
+            'field_value' => null,
+        ])
+    </template>
     @if (isset($field['hint']))
         <p class="help-block">{!! $field['hint'] !!}</p>
     @endif

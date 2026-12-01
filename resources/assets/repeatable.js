@@ -342,6 +342,7 @@
                     container.removeAttribute('data-lazy-load');
                     container.removeAttribute('data-field-values');
 
+                    newElement.querySelectorAll('select').forEach(updateTypeVisibility);
                     afterScriptStart();
                     updateAddButtonState(container);
                     updateButtonsState(container);
@@ -438,11 +439,38 @@
                     const fieldName = button.getAttribute('data-field-name');
                     const lastIndex = getNextIndex(container);
 
-                    const newElement = createRepeatableElement();
-                    container.appendChild(newElement);
-
-                    // Load fields asynchronously
-                    await loadFieldsAsync(fields, fieldName + '[' + lastIndex + ']', newElement, container);
+                    const template = button.nextElementSibling;
+                    let newElement;
+                    if (template && template.matches('template[data-repeatable-new-row]')) {
+                        const fragment = template.content.cloneNode(true);
+                        newElement = fragment.querySelector('.repeatable-element-gpt');
+                        newElement.querySelectorAll('*').forEach(function (element) {
+                            [...element.attributes].forEach(function (attribute) {
+                                if (attribute.value.includes('__REPEATABLE_NEW_INDEX__')) {
+                                    element.setAttribute(attribute.name, attribute.value.replaceAll('__REPEATABLE_NEW_INDEX__', String(lastIndex)));
+                                }
+                            });
+                            element.removeAttribute('data-bp-field-initialized');
+                            element.removeAttribute('data-handler-attached');
+                        });
+                        const identifiers = new Map();
+                        const suffix = '_repeatable_' + Date.now() + '_' + lastIndex;
+                        newElement.querySelectorAll('[id]').forEach(function (element) {
+                            identifiers.set(element.id, element.id + suffix);
+                            element.id += suffix;
+                        });
+                        newElement.querySelectorAll('[for], [aria-labelledby], [aria-describedby]').forEach(function (element) {
+                            ['for', 'aria-labelledby', 'aria-describedby'].forEach(function (attribute) {
+                                const value = element.getAttribute(attribute);
+                                if (value) element.setAttribute(attribute, value.split(' ').map(id => identifiers.get(id) || id).join(' '));
+                            });
+                        });
+                        container.appendChild(newElement);
+                    } else {
+                        newElement = createRepeatableElement();
+                        container.appendChild(newElement);
+                        await loadFieldsAsync(fields, fieldName + '[' + lastIndex + ']', newElement, container);
+                    }
 
                     newElement.classList.remove('is-loading');
                     newElement.setAttribute('data-initialized', 'true');
