@@ -12,7 +12,9 @@ class FieldController extends Controller
     public function __invoke(Request $request, string $type)
     {
         abort_unless(in_array($type, config('backpack-repeatable.allowed_fields', []), true), 404);
-        abort_unless(View::exists("crud::fields.{$type}"), 404);
+        if (!View::exists("crud::fields.{$type}")) {
+            return response()->json(['html' => '', 'skipped' => true]);
+        }
         $validated = $request->validate(['field' => ['required', 'array'], 'field.name' => ['required', 'string', 'max:1000']]);
         $field = $validated['field'];
         $field['type'] = $type;

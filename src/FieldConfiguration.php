@@ -13,7 +13,23 @@ class FieldConfiguration
             $field['fields'] = config('backpack-repeatable.fields', []);
         }
         if (isset($field['fields']) && is_array($field['fields'])) {
-            $field['fields'] = array_map([self::class, 'normalize'], $field['fields']);
+            $available = [];
+            foreach ($field['fields'] as $subfield) {
+                $type = $subfield['type'] ?? 'text';
+                // Nested repeatables use this package's own renderer.
+                if (!in_array($type, ['repeatable', 'repeatable_gpt'], true)
+                    && !\Illuminate\Support\Facades\View::exists('crud::fields.'.$type)) {
+                    // Keep the block type selector usable without Backpack PRO.
+                    if ($type === 'select2_from_array'
+                        && \Illuminate\Support\Facades\View::exists('crud::fields.select_from_array')) {
+                        $subfield['type'] = 'select_from_array';
+                    } else {
+                        continue;
+                    }
+                }
+                $available[] = self::normalize($subfield);
+            }
+            $field['fields'] = $available;
         }
         return $field;
     }

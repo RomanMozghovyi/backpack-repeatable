@@ -62,3 +62,5 @@ AJAX rendering uses the configured Backpack route prefix and admin middleware. O
 ## Validation
 
 Run `composer install` and `composer test` inside this package. Integration tests use Orchestra Testbench; verify nested editing, reordering, validation errors, multiple repeatables, and editor lifecycle in Backpack 4, 5 and 6 browser hosts before release. This is an initial extraction, not a verified production release.
+
+Unavailable field templates are skipped recursively, including asset preloading and AJAX rendering. `select2_from_array` falls back to `select_from_array` when available, so the block type selector works without PRO. Skipped fields are not editable or submitted; use a host with the required fields when editing existing content that uses them.
