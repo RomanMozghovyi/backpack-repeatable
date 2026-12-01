@@ -80,7 +80,7 @@
                     // Initialize fields - but only for new elements
                     const newElements = container.querySelectorAll('.repeatable-element-gpt:not([data-initialized])');
                     if (newElements.length > 0) {
-                        initializeFieldsWithJavascript($(newElements));
+                        initBackpackFields($(newElements));
                         newElements.forEach(el => el.setAttribute('data-initialized', 'true'));
                     }
 

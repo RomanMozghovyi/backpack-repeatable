@@ -1,6 +1,12 @@
 <?php
 return [
     'lazy_threshold' => 5,
+    'assets' => [
+        'tinymce' => 'https://cdn.jsdelivr.net/npm/tinymce@5.10.9/tinymce.min.js',
+        'colorbox_js' => 'https://cdn.jsdelivr.net/npm/jquery-colorbox@1.6.4/jquery.colorbox-min.js',
+        'colorbox_css' => 'https://cdn.jsdelivr.net/npm/jquery-colorbox@1.6.4/example2/colorbox.css',
+        'jquery_ui' => 'https://cdn.jsdelivr.net/npm/jquery-ui-dist@1.13.3/jquery-ui.min.js',
+    ],
     'fields' => require __DIR__.'/content-fields.php',
     'fields_by_type' => [
             'slider'    => [

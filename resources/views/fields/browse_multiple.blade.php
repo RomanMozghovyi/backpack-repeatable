@@ -85,7 +85,7 @@ if($sortable){
 
     {{-- FIELD CSS - will be loaded in the after_styles section --}}
     @push('crud_fields_styles')
-        <link href="{{ asset('packages/jquery-colorbox/example2/colorbox.css') }}" rel="stylesheet" type="text/css" />
+        <link href="{{ config('backpack-repeatable.assets.colorbox_css', 'https://cdn.jsdelivr.net/npm/jquery-colorbox@1.6.4/example2/colorbox.css') }}" rel="stylesheet" type="text/css" />
         <style>
             #cboxContent, #cboxLoadedContent, .cboxIframe {
                 background: transparent;
@@ -95,8 +95,8 @@ if($sortable){
 
     @push('crud_fields_scripts')
 
-        <script src="{{ asset('packages/jquery-ui-dist/jquery-ui.min.js') }}"></script>
-        <script src="{{ asset('packages/jquery-colorbox/jquery.colorbox-min.js') }}"></script>
+        <script src="{{ config('backpack-repeatable.assets.jquery_ui', 'https://cdn.jsdelivr.net/npm/jquery-ui-dist@1.13.3/jquery-ui.min.js') }}"></script>
+        <script src="{{ config('backpack-repeatable.assets.colorbox_js', 'https://cdn.jsdelivr.net/npm/jquery-colorbox@1.6.4/jquery.colorbox-min.js') }}"></script>
         <script>
             // this global variable is used to remember what input to update with the file path
             // because elfinder is actually loaded in an iframe by colorbox

@@ -40,16 +40,18 @@ $field['options'] = array_merge($defaultOptions, $field['options'] ?? []);
     {{-- FIELD JS - will be loaded in the after_scripts section --}}
     @push('crud_fields_scripts')
     <!-- include tinymce js-->
-    <script src="{{ asset('packages/tinymce/tinymce.min.js') }}"></script>
+    <script src="{{ config('backpack-repeatable.assets.tinymce', 'https://cdn.jsdelivr.net/npm/tinymce@5.10.9/tinymce.min.js') }}"></script>
 
     <script type="text/javascript">
     function bpFieldInitTinyMceElementCrud(element) {
         // grab the configuration defined in PHP
-        var configuration = element.data('options');
+        if (!window.tinymce) return;
+        var configuration = Object.assign({}, element.data('options'));
 
         // the target should be the element the function has been called on
-        configuration['target'] = element;
-        configuration['file_picker_callback'] = eval(configuration['file_picker_callback']);
+        configuration['target'] = element[0];
+        delete configuration['selector'];
+        configuration['file_picker_callback'] = elFinderBrowserCrud;
 
 
         // automatically update the textarea value on focusout
@@ -60,7 +62,7 @@ $field['options'] = array_merge($defaultOptions, $field['options'] ?? []);
         });
 
         // initialize the TinyMCE editor
-        tinymce.init(element.data('options'));
+        tinymce.init(configuration);
     }
 
     function elFinderBrowserCrud (callback, value, meta) {
