@@ -6,6 +6,14 @@ class FieldConfiguration
     public static function normalize(array $field): array
     {
         $field['label'] = $field['label'] ?? ucfirst(str_replace('_', ' ', $field['name']));
+        if (!empty($field['content_type_selector'])) {
+            $field['options'] = $field['options'] ?? config('backpack-repeatable.content_types', []);
+            if (!array_key_exists('default', $field)) {
+                $preferred = config('backpack-repeatable.default_content_type');
+                $field['default'] = array_key_exists($preferred ?? '', $field['options'])
+                    ? $preferred : array_key_first($field['options']);
+            }
+        }
         if (($field['type'] ?? null) === 'tinymce') {
             $field['options'] = array_replace(config('backpack-repeatable.tinymce_options', []), $field['options'] ?? []);
         }
