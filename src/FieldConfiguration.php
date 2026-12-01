@@ -26,10 +26,10 @@ class FieldConfiguration
                 $type = $subfield['type'] ?? 'text';
                 // Nested repeatables use this package's own renderer.
                 if (!in_array($type, ['repeatable', 'repeatable_gpt'], true)
-                    && !\Illuminate\Support\Facades\View::exists('crud::fields.'.$type)) {
+                    && !FieldView::resolve($type, $subfield['view_namespace'] ?? null)) {
                     // Keep the block type selector usable without Backpack PRO.
                     if ($type === 'select2_from_array'
-                        && \Illuminate\Support\Facades\View::exists('crud::fields.select_from_array')) {
+                        && FieldView::resolve('select_from_array')) {
                         $subfield['type'] = 'select_from_array';
                     } else {
                         continue;

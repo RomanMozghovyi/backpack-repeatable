@@ -11,9 +11,12 @@ class FieldController extends Controller
 {
     public function __invoke(Request $request, string $type)
     {
-        abort_unless(in_array($type, config('backpack-repeatable.allowed_fields', []), true), 404);
-        if (!View::exists("crud::fields.{$type}")) {
-            return response()->json(['html' => '', 'skipped' => true]);
+        if (!in_array($type, config('backpack-repeatable.allowed_fields', []), true)) {
+            return response()->json(['html' => '', 'unavailable' => true, 'type' => $type], 404);
+        }
+        $template = \Uiarts\BackpackRepeatable\FieldView::resolve($type);
+        if (!$template) {
+            return response()->json(['html' => '', 'unavailable' => true, 'type' => $type], 404);
         }
         $validated = $request->validate(['field' => ['required', 'array'], 'field.name' => ['required', 'string', 'max:1000']]);
         $field = $validated['field'];
@@ -24,6 +27,6 @@ class FieldController extends Controller
         $crud = new CrudPanel();
         $crud->setModel(FieldRenderModel::class);
 
-        return response()->json(['html' => view("crud::fields.{$type}", ['field' => $field, 'crud' => $crud])->render()]);
+        return response()->json(['html' => view($template, ['field' => $field, 'crud' => $crud])->render()]);
     }
 }

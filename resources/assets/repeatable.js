@@ -4,6 +4,7 @@
 
                 // Cache for field templates to avoid repeated AJAX calls
                 const fieldTemplateCache = new Map();
+                const unavailableFieldTypes = new Set();
 
                 // Batch size for lazy loading
                 const BATCH_SIZE = 3;
@@ -637,6 +638,20 @@
                     try {
                         template = await pending;
                     } catch (error) {
+                        if (error.status === 404) {
+                            if (!unavailableFieldTypes.has(field.type)) {
+                                unavailableFieldTypes.add(field.type);
+                                const message = 'Тип ' + field.type + ' недоступний або потребує версії PRO.';
+                                if (typeof window.Noty === 'function') {
+                                    new window.Noty({type: 'warning', text: escapeHtml(message)}).show();
+                                } else {
+                                    window.alert(message);
+                                }
+                            }
+                            const raw = field.value ?? field.default;
+                            if (raw === undefined || raw === null || raw === '') return '';
+                            return `<input type="hidden" name="${escapeHtml(fieldName)}" value="${escapeHtml(typeof raw === 'string' ? raw : JSON.stringify(raw))}">`;
+                        }
                         console.error('Error loading field HTML:', error);
                         fieldTemplateCache.delete(cacheKey);
 

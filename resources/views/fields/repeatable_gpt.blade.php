@@ -128,7 +128,7 @@
                 'hint' => $fieldConfig['hint'] ?? null,
             ];
         @endphp
-        @include('crud::fields.' . $fieldType, ['field' => $preloadField])
+        @include(\Uiarts\BackpackRepeatable\FieldView::resolve($fieldType, $fieldConfig['view_namespace'] ?? null), ['field' => $preloadField])
     @endforeach
 </div>
 

@@ -34,7 +34,7 @@
             ])
 {{--            <button type="button" class="btn btn-sm btn-primary add-child-repeatable-element" data-repeatable-fields="{{ json_encode($subfield['fields']) }}" data-field-name="{{ $subfield['name'] }}">Add Item</button>--}}
         @else
-            @include('crud::fields.' . $subfield['type'], [
+            @include(\Uiarts\BackpackRepeatable\FieldView::resolve($subfield['type'], $subfield['view_namespace'] ?? null), [
                 'field' => $subfield,
                 'field_value' => $subfield['value']
             ])

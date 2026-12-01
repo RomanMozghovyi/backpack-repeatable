@@ -64,7 +64,7 @@
                         'field_value' => $subfield['value'],
                     ])
                 @else
-                    @include('crud::fields.' . $subfield['type'], [
+                    @include(\Uiarts\BackpackRepeatable\FieldView::resolve($subfield['type'], $subfield['view_namespace'] ?? null), [
                         'field' => $subfield,
                         'field_value' => $subfield['value']
                     ])
