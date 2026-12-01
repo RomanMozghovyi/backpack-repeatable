@@ -48,13 +48,11 @@
                             return;
                         }
 
-                        // Mark as initialized
-                        $el.attr('data-bp-field-initialized', 'true');
-
                         // Call the init function if it exists
                         if (initFunction && typeof window[initFunction] === 'function') {
                             try {
                                 window[initFunction]($el);
+                                $el.attr('data-bp-field-initialized', 'true');
                             } catch (e) {
                                 console.warn('Error initializing field with ' + initFunction + ':', e);
                             }
@@ -596,7 +594,14 @@
 
                 // Async AJAX with caching
                 async function makeAjaxAsync(fieldName, field) {
-                    const cacheKey = `${field.type}_${JSON.stringify(field.options || {})}_${JSON.stringify(field.attributes || {})}_${JSON.stringify(field.wrapper || {})}_${JSON.stringify(field.columns || {})}`;
+                    const templateField = {
+                        ...field,
+                        name: '__FIELD_NAME__',
+                        label: '__FIELD_LABEL__',
+                        value: '',
+                        default: null,
+                    };
+                    const cacheKey = JSON.stringify(templateField);
 
                     // Cache the PROMISE rather than the resolved template. Every
                     // row asks for the same templates at the same time, so
@@ -614,22 +619,7 @@
                             url: FIELD_URL.replace('__TYPE__', encodeURIComponent(field.type)),
                             method: 'GET',
                             data: {
-                                field: {
-                                    name: '__FIELD_NAME__',
-                                    label: '__FIELD_LABEL__',
-                                    value: '',
-                                    options: field.options || {},
-                                    attributes: field.attributes || {},
-                                    allows_null: field.allows_null || false,
-                                    wrapper: field.wrapper || false,
-                                    default: null,
-                                    // Without these a table field falls back to a
-                                    // single "Value" column.
-                                    columns: field.columns || {},
-                                    max: field.max ?? null,
-                                    min: field.min ?? null,
-                                    entity_singular: field.entity_singular ?? null,
-                                }
+                                field: templateField
                             }
                         })).then(response => response.html);
 

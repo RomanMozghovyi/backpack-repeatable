@@ -48,7 +48,7 @@
                     $realname = $subfield['name'];
                     $subfield['label'] = $subfield['label'] ?? ucfirst(str_replace('_', ' ', $realname));
                     $subfield['name'] = $field['name'] . '['. $key .'][' . $realname . ']';
-                    $subfield['value'] = isset($field_value[$realname]) ? $field_value[$realname] : null;
+                    $subfield['value'] = $subfield['default'] ?? null;
                 @endphp
 
                 @if ($subfield['type'] === 'repeatable')
