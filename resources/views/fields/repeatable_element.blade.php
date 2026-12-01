@@ -9,16 +9,14 @@
             <svg viewBox="0 0 64 80"><path d="M17.2,30.3c4.3,4.3,8.7,8.7,13,13c1,1,2.6,1,3.5,0c4.3-4.3,8.7-8.7,13-13c2.3-2.3-1.3-5.8-3.5-3.5c-4.3,4.3-8.7,8.7-13,13c1.2,0,2.4,0,3.5,0c-4.3-4.3-8.7-8.7-13-13C18.5,24.5,15,28,17.2,30.3L17.2,30.3z"/></svg>
         </button>
     </div>
-
-    @php
-        $field_value = $field_value ?? null;
-    @endphp
+{{--    @dd($repeatable_fields)--}}
 
     @foreach ($repeatable_fields as $subfield)
+{{--@dd($subfield)--}}
         @php
             $realname = $subfield['name'];
-            $subfield['label'] = $subfield['label'] ?? ucfirst(str_replace('_', ' ', $realname));
             $subfield['name'] = $prefix . '[' . $subfield['name'] . ']';
+//            dd($prefix);
             $subfield['value'] = isset($field_value[$realname]) ? $field_value[$realname] : null;
         @endphp
 
@@ -26,10 +24,13 @@
             @php
                 $subfield['child'] = true;
             @endphp
+{{--        @dump($subfield['fields'])--}}
             @include('uiarts.backpack-repeatable::fields.repeatable_child_element', [
                 'field' => $subfield,
-                'field_value' => $subfield['value'],
+                'field_values' => $subfield['value'],
+                'index' => $k
             ])
+{{--            <button type="button" class="btn btn-sm btn-primary add-child-repeatable-element" data-repeatable-fields="{{ json_encode($subfield['fields']) }}" data-field-name="{{ $subfield['name'] }}">Add Item</button>--}}
         @else
             @include('crud::fields.' . $subfield['type'], [
                 'field' => $subfield,
