@@ -787,7 +787,8 @@
                                 return this.closest('.repeatable-element-gpt') === row;
                             });
                             fields.each(function () {
-                                const show = Array.isArray(visible) && visible.some(name => this.classList.contains('field-' + name));
+                                const show = this.contains(select) || !Array.isArray(visible)
+                                    || visible.some(name => this.classList.contains('field-' + name));
                                 $(this).toggle(show);
                             });
                         };

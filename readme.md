@@ -19,7 +19,19 @@ CRUD::addField([
     'name' => 'blocks',
     'type' => 'repeatable_gpt',
     'label' => 'Blocks',
+    'fields_by_type' => [
+        'text' => ['title'],
+        'list' => ['title', 'items'],
+    ],
     'fields' => [
+        [
+            'name' => 'type',
+            'type' => 'select_from_array',
+            'label' => 'Block type',
+            'options' => ['text' => 'Text', 'list' => 'List'],
+            'default' => 'text',
+            'allows_null' => false,
+        ],
         ['name' => 'title', 'type' => 'text'],
         ['name' => 'items', 'type' => 'repeatable', 'fields' => [
             ['name' => 'text', 'type' => 'textarea'],
@@ -31,7 +43,7 @@ CRUD::addField([
 
 Use an array cast for the model attribute. Stored row order is preserved; input names are normalized before submit. More than five rows load asynchronously. Saving is blocked while lazy loading is incomplete. Failed field requests retain the current value in a hidden input.
 
-`config/backpack-repeatable.php` controls `lazy_threshold`, `allowed_fields`, and optional `fields_by_type` (a map of block type to visible subfield names for a `type` selector). The application supplies this map; the package does not depend on application helpers.
+`config/backpack-repeatable.php` controls `lazy_threshold`, `allowed_fields`, and optional `fields_by_type` (a map of block type to visible subfield names for a `type` selector). The application supplies this map and a `select_from_array` subfield named `type` (see above); the package does not generate the selector automatically. The type selector always remains visible. Unknown types show all subfields so existing content stays editable. The package does not depend on application helpers.
 
 AJAX rendering uses the configured Backpack route prefix and admin middleware. Only allowlisted field types are rendered. Add custom/editor types explicitly after verifying their assets and initialization. Relationship fields requiring a model or CRUD entity are not supported by the standalone renderer.
 
