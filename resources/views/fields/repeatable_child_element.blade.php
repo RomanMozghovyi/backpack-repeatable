@@ -75,5 +75,15 @@
         </div>
     @endforeach
     <button type="button" class="btn btn-sm btn-primary add-child-repeatable-element" data-repeatable-fields="{{ json_encode($field['fields']) }}" data-field-name="{{ $field['name'] }}">Додати елемент</button>
+    @php
+        $childPlaceholder = '__REPEATABLE_CHILD_' . md5($field['name']) . '__';
+    @endphp
+    <template data-repeatable-child-row data-index-placeholder="{{ $childPlaceholder }}">
+        @include('uiarts.backpack-repeatable::fields.repeatable_element', [
+            'repeatable_fields' => $field['fields'],
+            'prefix' => $field['name'] . '[' . $childPlaceholder . ']',
+            'field_value' => null,
+        ])
+    </template>
 </div>
 

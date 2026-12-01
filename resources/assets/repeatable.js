@@ -442,8 +442,9 @@
                     const template = button.nextElementSibling;
                     let newElement;
                     if (template && template.matches('template[data-repeatable-new-row]')) {
-                        const fragment = template.content.cloneNode(true);
-                        newElement = fragment.querySelector('.repeatable-element-gpt');
+                        const copy = document.createElement('template');
+                        copy.innerHTML = template.innerHTML.split('__REPEATABLE_NEW_INDEX__').join(String(lastIndex));
+                        newElement = copy.content.querySelector('.repeatable-element-gpt');
                         newElement.querySelectorAll('*').forEach(function (element) {
                             [...element.attributes].forEach(function (attribute) {
                                 if (attribute.value.includes('__REPEATABLE_NEW_INDEX__')) {
@@ -487,12 +488,34 @@
                     const container = button.parentElement;
                     const fields = JSON.parse(button.getAttribute('data-repeatable-fields'));
                     const fieldName = button.getAttribute('data-field-name');
-                    const lastIndex = getNextChildIndex(container);
-
-                    const newElement = createRepeatableElement();
-                    container.insertBefore(newElement, button);
-
-                    await loadFieldsAsync(fields, fieldName + '[' + lastIndex + ']', newElement, container);
+                    const template = button.nextElementSibling;
+                    let lastIndex = 0;
+                    [...container.children].filter(child => child.matches('.repeatable-element-gpt')).forEach(row => {
+                        const input = row.querySelector('[name]');
+                        if (!input || !input.name.startsWith(fieldName + '[')) return;
+                        const match = input.name.slice(fieldName.length).match(/^\[(\d+)\]/);
+                        if (match) lastIndex = Math.max(lastIndex, Number(match[1]) + 1);
+                    });
+                    let newElement;
+                    if (template && template.matches('template[data-repeatable-child-row]')) {
+                        const copy = document.createElement('template');
+                        copy.innerHTML = template.innerHTML.split(template.dataset.indexPlaceholder).join(String(lastIndex));
+                        newElement = copy.content.querySelector('.repeatable-element-gpt');
+                        const suffix = '_child_' + Date.now() + '_' + lastIndex;
+                        const ids = new Map();
+                        newElement.querySelectorAll('[id]').forEach(element => {
+                            ids.set(element.id, element.id + suffix);
+                            element.id += suffix;
+                        });
+                        newElement.querySelectorAll('[for]').forEach(element => {
+                            if (ids.has(element.htmlFor)) element.htmlFor = ids.get(element.htmlFor);
+                        });
+                        container.insertBefore(newElement, button);
+                    } else {
+                        newElement = createRepeatableElement();
+                        container.insertBefore(newElement, button);
+                        await loadFieldsAsync(fields, fieldName + '[' + lastIndex + ']', newElement, container);
+                    }
 
                     newElement.classList.remove('is-loading');
                     newElement.setAttribute('data-initialized', 'true');
