@@ -24,7 +24,7 @@ class AddonServiceProvider extends ServiceProvider
         });
         $this->loadRoutesFrom(__DIR__.'/../routes/backpack-repeatable.php');
         if ($this->app->runningInConsole()) {
-            $this->publishes([__DIR__.'/../config/backpack-repeatable.php' => config_path('backpack-repeatable.php')], 'backpack-repeatable-config');
+            $this->publishes([__DIR__.'/../config/backpack-repeatable.php' => config_path('backpack-repeatable.php'), __DIR__.'/../config/content-fields.php' => config_path('content-fields.php')], 'backpack-repeatable-config');
             $this->publishes([__DIR__.'/../resources/assets' => public_path('vendor/uiarts/backpack-repeatable')], 'backpack-repeatable-assets');
         }
     }

@@ -1,6 +1,7 @@
 <?php
 return [
     'lazy_threshold' => 5,
+    'fields' => require __DIR__.'/content-fields.php',
     'fields_by_type' => [
             'slider'    => [
                 'title',

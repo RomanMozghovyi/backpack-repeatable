@@ -14,6 +14,18 @@ php artisan vendor:publish --tag=backpack-repeatable-assets --force
 php artisan vendor:publish --tag=backpack-repeatable-config
 ```
 
+For all default UI Arts fields and the 26 active block types, omit `fields`:
+
+```php
+CRUD::addField([
+    'name' => 'content',
+    'type' => 'repeatable_gpt',
+    'label' => 'Content',
+]);
+```
+
+An explicit `fields` array replaces the defaults completely, including `fields => []`. Custom fields must declare their own type selector when needed. Default definitions live in `config/content-fields.php` and are published with the config tag.
+
 ```php
 CRUD::addField([
     'name' => 'blocks',
